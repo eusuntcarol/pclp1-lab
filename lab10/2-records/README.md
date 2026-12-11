@@ -63,6 +63,41 @@ Questions:
 - Print `data.amount` of the first `CHASE` event. You get `841832534`. Where does this number come from? (Hint: print it in hex with `%x` and look at an ASCII table.)
 - The radio gets a new kind of event: `ARREST name`. Which lines of your program have to change? Which ones don't, thanks to `KIND_COUNT` and `names`?
 
+## 3b. Police radio v2 (Easy)
+
+In exercise 3 you printed each event with an `if` or a `switch` on its kind. There is another way: since `kind` is a number from `0` to `KIND_COUNT - 1`, it can choose a **function** from an array.
+
+Write one function for each kind:
+
+```c
+void print_crash(struct event *e);
+void print_robbery(struct event *e);
+void print_chase(struct event *e);
+```
+
+Each one prints only the data of its event, for example `at (3, 4)` or `$5000`.
+
+Put them in an array of pointers to functions, in the same order as the `enum`:
+
+```c
+void (*print[KIND_COUNT])(struct event *) = { print_crash, print_robbery, print_chase };
+```
+
+Now change the printing loop from exercise 3 so it has **no** `if` and **no** `switch` on the kind: one call through `print` does the job. The output must be the same as before:
+
+```
+  CRASH    at (3, 4)
+  ROBBERY  $5000
+  CHASE    VX-221, 180 km/h
+  ...
+```
+
+Questions:
+
+- Swap `print_crash` and `print_robbery` in the array. What gets printed for a crash? Why does the compiler not complain?
+- What do `print`, `print[1]` and `print[1](&e)` mean? Which one is a function, which one is a call?
+- The radio gets `ARREST name`. Compare: how many places change with the `switch`, and how many with the array?
+
 ## 4. Contacts (Medium)
 
 Every fixer in Vice Port has a phone book. `contacts.txt` has one contact per line, `name phone`:
